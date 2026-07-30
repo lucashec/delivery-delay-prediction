@@ -1,12 +1,15 @@
 from pathlib import Path
 import os
 
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+
 DATA_DIR = Path(
-    os.getenv(
-        "DATA_DIR",
-        "data/raw"
-    )
+    os.getenv("DATA_DIR", PROJECT_ROOT / "data" / "raw")
 )
+
+MODELS_DIR = PROJECT_ROOT / "models"
+REPORTS_DIR = PROJECT_ROOT / "reports"
+NOTEBOOKS_DIR = PROJECT_ROOT / "notebooks"
 
 REQUIRED_FILES = {
     "orders": "olist_orders_dataset.csv",

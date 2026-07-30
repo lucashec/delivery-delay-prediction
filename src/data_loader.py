@@ -1,13 +1,15 @@
 from pathlib import Path
-from typing import Dict
-
+from typing import Dict, Optional
 import logging
 
 import pandas as pd
 
-from src.config import DATA_DIR, REQUIRED_FILES
+from src.config import REQUIRED_FILES
 
 logger = logging.getLogger(__name__)
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+DEFAULT_DATA_DIR = PROJECT_ROOT / "data" / "raw"
 
 
 class DataLoader:
@@ -41,8 +43,8 @@ class DataLoader:
         },
     }
 
-    def __init__(self, data_dir: Path = DATA_DIR):
-        self.data_dir = Path(data_dir)
+    def __init__(self, data_dir: Optional[Path] = None):
+        self.data_dir = Path(data_dir) if data_dir else DEFAULT_DATA_DIR
 
     def _get_file_path(self, filename: str) -> Path:
         return self.data_dir / filename
@@ -55,12 +57,15 @@ class DataLoader:
                 f"Dataset not found: {file_path}"
             )
 
-        logger.info(f"Loading {filename}")
+        logger.info("Loading %s", file_path)
 
         df = pd.read_csv(file_path)
 
         logger.info(
-            f"Loaded {filename} ({len(df):,} rows, {len(df.columns)} columns)"
+            "Loaded %s (%s rows, %s columns)",
+            filename,
+            f"{len(df):,}",
+            len(df.columns),
         )
 
         return df
@@ -101,7 +106,8 @@ class DataLoader:
             datasets[dataset_name] = self.load_dataset(dataset_name)
 
         logger.info(
-            f"Successfully loaded {len(datasets)} datasets."
+            "Successfully loaded %d datasets.",
+            len(datasets),
         )
 
         return datasets

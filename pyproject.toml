@@ -8,6 +8,7 @@ version = "0.1.0"
 description = "Delivery delay prediction using the Brazilian E-Commerce Public Dataset by Olist."
 readme = "README.md"
 requires-python = ">=3.11"
+
 dependencies = [
     "pandas==2.3.2",
     "numpy==2.3.2",
@@ -24,4 +25,8 @@ dependencies = [
 testpaths = ["tests"]
 
 [tool.setuptools]
-packages = ["src"]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src"]
