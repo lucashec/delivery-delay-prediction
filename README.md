@@ -1,10 +1,10 @@
-# 📦 Delivery Delay Prediction
+# Delivery Delay Prediction
 
 Projeto de previsão de atrasos em entregas utilizando o **Brazilian E-Commerce Public Dataset by Olist**.
 
 ---
 
-# 📊 Dataset
+# Dataset
 
 Foi utilizado o **Brazilian E-Commerce Public Dataset by Olist**, disponibilizado publicamente no Kaggle.
 
@@ -27,7 +27,7 @@ Variável alvo:
 
 ---
 
-# 🛠️ Stack
+# Stack
 
 - Python
 - Pandas
@@ -40,7 +40,7 @@ Variável alvo:
 
 ---
 
-# 🏗️ Arquitetura da Solução
+# Arquitetura da Solução
 
 O projeto foi dividido em etapas independentes para facilitar manutenção, reutilização de código e testes.
 
@@ -78,7 +78,7 @@ Model Persistence
 
 ---
 
-# ⚙️ Pipeline de Machine Learning
+# Pipeline de Machine Learning
 
 O pipeline implementado segue as boas práticas do Scikit-Learn.
 
@@ -93,7 +93,7 @@ As principais etapas são:
 7. Comparação das métricas.
 8. Persistência do melhor modelo utilizando Joblib.
 
-# ✅ Executando os Testes
+# Executando os Testes
 
 O projeto utiliza o **Pytest** para validar os principais componentes da pipeline de processamento de dados.
 
